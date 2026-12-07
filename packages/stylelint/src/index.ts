@@ -5,16 +5,24 @@ const resolveModule = (specifier: string) => {
 };
 
 export default {
-  extends: [
-    resolveModule("stylelint-config-standard-scss"),
-    resolveModule("stylelint-config-recommended-vue"),
-    resolveModule("stylelint-config-recess-order"),
-  ],
+  extends: [resolveModule("stylelint-config-recess-order")],
   plugins: [resolveModule("stylelint-order")],
   overrides: [
     {
-      files: ["**/*.html", "**/*.vue"],
+      files: ["**/*.html"],
       customSyntax: resolveModule("postcss-html"),
+    },
+    {
+      files: ["**/*.{css,scss,html,vue}"],
+      extends: [resolveModule("stylelint-config-standard-scss")],
+      rules: {
+        // 关闭操作符换行校验，与代码格式化工具的换行规则保持一致
+        "scss/operator-no-newline-after": null,
+      },
+    },
+    {
+      files: ["**/*.vue"],
+      extends: [resolveModule("stylelint-config-recommended-vue")],
     },
   ],
   rules: {
@@ -30,7 +38,5 @@ export default {
     "no-duplicate-selectors": null,
     // 关闭字体兜底校验，字体图标可能没有指定通用字体
     "font-family-no-missing-generic-family-keyword": null,
-    // 关闭操作符换行校验，与代码格式化工具的换行规则保持一致
-    "scss/operator-no-newline-after": null,
   },
 };
