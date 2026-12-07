@@ -1,6 +1,6 @@
 # Stylelint 配置
 
-`@kriac/stylelint-config` 为 CSS、SCSS、Vue 与 HTML 中的样式提供共享规则，并且开箱即用，同时也可以继续使用 Stylelint 原生配置项覆盖规则。
+`@kriac/stylelint-config` 为 CSS、SCSS、Less、Vue 和 HTML 中的样式代码提供统一检查规则，并支持按项目需要扩展。
 
 ## 快速开始
 
@@ -38,4 +38,5 @@ export default {
 - [Stylelint 配置指南](https://stylelint.io/user-guide/configure)
 - [Stylelint 规则参考](https://stylelint.io/user-guide/rules)
 - [stylelint-config-standard-scss](https://github.com/stylelint-scss/stylelint-config-standard-scss)
+- [stylelint-config-recommended-less](https://github.com/stylelint-less/stylelint-less/tree/main/packages/stylelint-config-recommended-less)
 - [stylelint-config-recess-order](https://github.com/kutsan/stylelint-config-recess-order)

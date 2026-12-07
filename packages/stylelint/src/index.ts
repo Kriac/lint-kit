@@ -21,6 +21,10 @@ export default {
       },
     },
     {
+      files: ["**/*.less"],
+      extends: [resolveModule("stylelint-config-recommended-less")],
+    },
+    {
       files: ["**/*.vue"],
       extends: [resolveModule("stylelint-config-recommended-vue")],
     },

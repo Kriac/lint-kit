@@ -1,6 +1,6 @@
 # Stylelint Config
 
-为 CSS、SCSS、Vue 和 HTML 中的样式提供统一检查规则，并支持按项目需要扩展。
+为 CSS、SCSS、Less、Vue 和 HTML 中的样式代码提供统一检查规则，并支持按项目需要扩展。
 
 ## 快速开始
 
