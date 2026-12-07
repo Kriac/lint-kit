@@ -61,6 +61,10 @@ describe("文件解析与推荐规则", () => {
       code: "$text-color: red;\n\n.example { color: $text-color; }",
     },
     {
+      filePath: "nested/example.less",
+      code: "@text-color: red;\n\n.example { color: @text-color; }",
+    },
+    {
       filePath: "nested/example.html",
       code: '<html><head><style>.example { color: red; }</style></head><body><div class="example"></div></body></html>',
     },
@@ -93,6 +97,12 @@ describe("文件解析与推荐规则", () => {
       rule: "scss/dollar-variable-pattern",
       code: "$textColor: red;",
       filePath: "example.scss",
+    },
+    {
+      name: "校验 Less 重复变量",
+      rule: "less/no-duplicate-variables",
+      code: "@text-color: red;\n@text-color: blue;",
+      filePath: "nested/example.less",
     },
     {
       name: "校验 HTML 样式块",
@@ -206,6 +216,12 @@ describe("自动修复", () => {
       code: "$text-color: red;\n\n.example {\n  color: $text-color;\n  display: block;\n}",
       fixed:
         "$text-color: red;\n\n.example {\n  display: block;\n  color: $text-color;\n}",
+    },
+    {
+      filePath: "nested/example.less",
+      code: "@text-color: red;\n\n.example {\n  color: @text-color;\n  display: block;\n}",
+      fixed:
+        "@text-color: red;\n\n.example {\n  display: block;\n  color: @text-color;\n}",
     },
     {
       filePath: "nested/example.html",
