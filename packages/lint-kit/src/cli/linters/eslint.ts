@@ -19,7 +19,7 @@ export function buildEslintArgs(
   fix: boolean,
 ): string[] {
   const targets = files.length > 0 ? files : ["."];
-  const args = ["--config", configPath, "--concurrency", "auto"];
+  const args = ["--config", configPath];
   if (fix) {
     args.push("--fix");
   }
