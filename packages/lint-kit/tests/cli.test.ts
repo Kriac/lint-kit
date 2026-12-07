@@ -215,6 +215,7 @@ export default [{ rules: { "no-debugger": "error" } }];
       "eslint.nodePath": expectedNodeModulesPath("eslint"),
       "prettier.prettierPath": expectedPackagePath("prettier"),
       "stylelint.stylelintPath": expectedPackagePath("stylelint"),
+      "stylelint.validate": expect.arrayContaining(["less"]),
     });
 
     for (const name of ["eslint", "prettier", "stylelint"]) {
