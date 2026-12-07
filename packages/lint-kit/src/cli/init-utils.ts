@@ -197,7 +197,7 @@ export async function writeVscodeConfig(cwd: string, selected: VscodeLinter[]) {
   if (selected.includes("stylelint")) {
     settings["css.validate"] = false;
     settings["stylelint.stylelintPath"] = resolvePackagePath("stylelint", cwd);
-    settings["stylelint.validate"] = ["html", "css", "vue", "scss"];
+    settings["stylelint.validate"] = ["html", "css", "vue", "scss", "less"];
     settings["stylelint.ignorePath"] = "${workspaceFolder}/.stylelintignore";
     actions["source.fixAll.stylelint"] = "explicit";
     recommendExtension(recommendations, "stylelint.vscode-stylelint");
